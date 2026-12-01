@@ -10,6 +10,7 @@ import {
 import Templets from "./Templets";
 import TextTemplates from "./TextTemplates";
 import VerifyCampaignMailForm from "./VerifyCampaignMailForm";
+import { DEMO_VIDEOS, openDemoVideo } from "../../../constants/demoVideos";
 
 
 const API_URL = import.meta.env.VITE_VRI_URL;
@@ -369,6 +370,18 @@ const totalScheduledMails = scheduledCampaigns
                     <p className="text-gray-400 text-sm">
                       Create a brand new design with an empty canvas
                     </p>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openDemoVideo(DEMO_VIDEOS.canvaCampaign);
+                      }}
+                      className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#e2971f] text-[#e2971f] text-sm font-medium hover:bg-[#e2971f] hover:text-black transition"
+                    >
+                      <PlayCircle size={16} />
+                      View Demo
+                    </button>
                   </div>
 
                   {/* <div
@@ -402,6 +415,18 @@ const totalScheduledMails = scheduledCampaigns
                     <p className="text-gray-400 text-sm">
                       Plain-text email, written and formatted in the text editor
                     </p>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openDemoVideo(DEMO_VIDEOS.textCampaign);
+                      }}
+                      className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#e2971f] text-[#e2971f] text-sm font-medium hover:bg-[#e2971f] hover:text-black transition"
+                    >
+                      <PlayCircle size={16} />
+                      View Demo
+                    </button>
                   </div>
                 </div>
               </div>

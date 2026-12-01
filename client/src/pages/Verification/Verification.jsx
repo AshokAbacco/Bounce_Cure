@@ -9,8 +9,9 @@ import {
   HiXCircle,
   HiExclamationCircle,
 } from "react-icons/hi";
-import { FaEye, FaTrash } from "react-icons/fa";
+import { FaEye, FaTrash, FaPlayCircle } from "react-icons/fa";
 import DashboardLayout from "../../components/DashboardLayout";
+import { DEMO_VIDEOS, openDemoVideo } from "../../constants/demoVideos";
 
 const VRI_URL = import.meta.env.VITE_VRI_URL || "";
 
@@ -486,10 +487,19 @@ const verifyManual = async () => {
     <DashboardLayout>
       <div className="max-w-6xl mx-auto px-4 py-8 text-gray-200 mt-[5%]">
               {/* ✅ Show remaining credits */}
-      <div className="text-center mb-6">
+      <div className="relative flex flex-col items-center gap-3 mb-6 sm:block sm:text-center">
         <p className="text-lg text-yellow-400 font-semibold">
           Remaining Credits: {localStorage.getItem("emailVerificationCredits") || 0}
         </p>
+
+        <button
+          type="button"
+          onClick={() => openDemoVideo(DEMO_VIDEOS.emailVerification)}
+          className="sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-md border border-yellow-500 text-yellow-400 text-sm font-semibold hover:bg-yellow-500 hover:text-black transition"
+        >
+          <FaPlayCircle size={16} />
+          View Demo
+        </button>
       </div>
 
         {/* Tabs */}

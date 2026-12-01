@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Check, X, ChevronDown, ChevronUp, Gift, Users, TrendingUp, Star, ArrowRight, Phone, Mail, Zap, BarChart, Globe, Shield, Smartphone, Package, Target, Send, Layout } from 'lucide-react';
+import { Check, X, ChevronDown, ChevronUp, Gift, Users, TrendingUp, Star, ArrowRight, Phone, Mail, Zap, BarChart, Globe, Shield, Smartphone, Package, Target, Send, Layout, PlayCircle } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import PageLayout from "../components/PageLayout"; // Adjust path as needed
 import PricingEmailVerifi from "./PricingEmailVerifi";
 import PricingMultiMedia from "./PricingMultiMedia"
+import { DEMO_VIDEOS, openDemoVideo } from "../constants/demoVideos";
 
 const Pricing = () => {
   const [billingPeriod, setBillingPeriod] = useState('monthly');
@@ -569,6 +570,8 @@ const handlePlanSelection = (planName, planType) => {
             <p className="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto px-4">
               Choose the plan that fits your business needs. All plans include powerful email marketing, automation, and analytics.
             </p>
+
+          
           </div>
 
           {/* Conditional Rendering: Show Email Verify OR Standard Plans */}
@@ -812,6 +815,16 @@ const handlePlanSelection = (planName, planType) => {
                     >
                       Sign Up Free
                     </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => openDemoVideo(DEMO_VIDEOS.pricingPlans)}
+                      className="px-8 py-4 bg-[#c2831f] text-white rounded-xl font-semibold hover:bg-[#d0a042] transition-all flex items-center justify-center"
+                    >
+                      <PlayCircle className="w-4 h-4" />
+                      Pricing Plans Demo Video
+                    </button>
+
                   </div>
                 </div>
                 

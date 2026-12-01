@@ -1,9 +1,10 @@
 // src/pages/LoginPage.jsx
 import React, { useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, Shield, Zap, Users, CheckCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, Shield, Zap, Users, CheckCircle, PlayCircle } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 import { useNavigate } from "react-router-dom";
 import toast from 'react-hot-toast';
+import { DEMO_VIDEOS, openDemoVideo } from '../constants/demoVideos';
 
 const API_URL = import.meta.env.VITE_VRI_URL;
 
@@ -425,6 +426,18 @@ const ModernLogin = () => {
                                     Create free account
                                 </a>
                             </p>
+
+                            {/* Demo Video */}
+                            <div className="mt-5 flex justify-center">
+                                <button
+                                    type="button"
+                                    onClick={() => openDemoVideo(DEMO_VIDEOS.authDemo)}
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#c2831f] text-[#c2831f] text-sm font-semibold hover:bg-[#c2831f] hover:text-black transition-all duration-300"
+                                >
+                                    <PlayCircle className="w-4 h-4" />
+                                    Watch Sign Up / Sign In Demo
+                                </button>
+                            </div>
                         </div>
 
                         {/* Security Badge */}
