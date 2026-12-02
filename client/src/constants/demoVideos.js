@@ -5,7 +5,7 @@
 // ------------------------------------------------------------
 export const DEMO_VIDEOS = {
   canvaCampaign: "https://www.youtube.com/watch?v=0uNYNUyzkvQ&t=6s",
-  textCampaign: "https://www.youtube.com/watch?v=yMzMBQMAO7M",
+  textCampaign: "https://www.youtube.com/watch?v=PJbz2IXH3NA",
   emailVerification: "https://www.youtube.com/watch?v=BmmtPsEk-8o", 
   pricingPlans: "https://www.youtube.com/watch?v=yMzMBQMAO7M&pp=0gcJCUcIAYcqIYzv",
   authDemo: "https://www.youtube.com/watch?v=GiSdCrESqvc",

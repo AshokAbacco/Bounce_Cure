@@ -21,9 +21,10 @@ import {
   Bold, Italic, Underline, Strikethrough, Code, Quote, Minus,
   AlignLeft, AlignCenter, AlignRight, AlignJustify,
   List, ListOrdered, Link, Send, Eye, LogOut, Save, Sun, Moon,
-  Undo2, Redo2, RemoveFormatting, ExternalLink, Pencil, Unlink, X, Pilcrow,
+  Undo2, Redo2, RemoveFormatting, ExternalLink, Pencil, Unlink, X, Pilcrow, PlayCircle,
 } from 'lucide-react';
 import SaveTemplateModal from './SaveTemplate';
+import { DEMO_VIDEOS, openDemoVideo } from '../../../../constants/demoVideos';
 import { TEMPLATE_TYPES } from '../../pages/savedTemplateService';
 import { formatToStyle, contentToEditorHtml } from '../../pages/campaignMarkdown';
 import {
@@ -984,6 +985,18 @@ export default function CampaignTextEditor() {
           </div>
 
           <div className="flex items-center gap-2">
+            {/* Demo video — URL lives in src/constants/demoVideos.js */}
+            {DEMO_VIDEOS.textCampaign && (
+              <button
+                onClick={() => openDemoVideo(DEMO_VIDEOS.textCampaign)}
+                title="Watch the text campaign demo (opens in a new tab)"
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg border ${t.barBorder} ${t.barHover} transition-colors`}
+              >
+                <PlayCircle size={18} className="text-red-500" />
+                <span className="text-sm font-medium">Watch Demo</span>
+              </button>
+            )}
+
             <button
               onClick={toggleTheme}
               title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -1167,7 +1180,7 @@ export default function CampaignTextEditor() {
             )}
           </div>
           <p className={`max-w-3xl mx-auto mt-3 text-xs ${t.faint}`}>
-            Tip: {MOD}+click a link to open it · Tab / Shift+Tab indents list items · Paste keeps formatting from Word and Google Docs.
+            Tip: {isMac ? '⌘' : 'Ctrl'}+click a link to open it · Tab / Shift+Tab indents list items · Paste keeps formatting from Word and Google Docs.
           </p>
         </div>
 

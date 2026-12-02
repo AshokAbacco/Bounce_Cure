@@ -10,6 +10,7 @@ import CanvasArea     from "../Components/Editor/CanvasArea";
 import PropertiesPanel from "../Components/Editor/PropertiesPanel";
 import SaveTemplateModal from "../Components/Editor/SaveTemplate";
 import { TEMPLATE_TYPES } from "./savedTemplateService";
+import { DEMO_VIDEOS, openDemoVideo } from "../../../constants/demoVideos";
 
 // ── Design tokens ──────────────────────────────────────────────────────────────
 /* ── Editor themes ──────────────────────────────────────────────────────────
@@ -454,6 +455,21 @@ navigate("/send-campaign", {
 
         {/* Right */}
         <div style={{ display:"flex", alignItems:"center", gap:8, flexShrink:0 }}>
+
+          {/* Demo video — URL lives in src/constants/demoVideos.js */}
+          {DEMO_VIDEOS.canvaCampaign && (
+            <button
+              onClick={() => openDemoVideo(DEMO_VIDEOS.canvaCampaign)}
+              title="Watch the Template Studio demo (opens in a new tab)"
+              style={{ ...outlineBtn, display:"flex", alignItems:"center", gap:6 }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="none" stroke="#ef4444" strokeWidth="2" />
+                <path d="M10 8.5v7l6-3.5z" fill="#ef4444" />
+              </svg>
+              Watch Demo
+            </button>
+          )}
 
           <button
             onClick={() => setShowSaveModal(true)}
