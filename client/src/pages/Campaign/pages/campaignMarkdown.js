@@ -1,9 +1,14 @@
 // client/src/pages/Campaign/pages/campaignMarkdown.js
 //
-// Markdown used by the Campaign Text Editor and its template gallery.
+// Markdown used by the built-in text templates (textTemplateData.js) and by
+// templates saved before the Campaign Text Editor became WYSIWYG. The editor
+// itself now works in HTML: markdownToEditorHtml() converts legacy content
+// once when it is opened, and textContentToHtml() renders either format.
 // Block level : # ## ###, > quote, --- rule, and three list styles
 // Inline      : **bold**  *italic*  __underline__  ~~strike~~  `code`  [text](url)
 //
+import { isRichHtml, sanitizeRichHtml, toEmailBody } from "../Components/Editor/richTextHtml";
+
 // Content is escaped before any markup runs, so a user typing raw HTML into
 // the textarea can never inject it into the preview or the sent email.
 
@@ -118,4 +123,59 @@ export function formatToStyle(f) {
     backgroundColor: f.backgroundColor === "transparent" ? undefined : f.backgroundColor,
     textTransform: f.textTransform,
   };
+}
+
+/**
+ * Markdown → the block HTML the WYSIWYG editor works with: one <p> per line
+ * of text, real <h1>-<h3>, <ul>/<ol>, <blockquote> and <hr>. Blank lines are
+ * dropped because paragraph spacing now comes from the <p> margins.
+ */
+export function markdownToEditorHtml(md) {
+  const lines = String(md || "").split(/\r?\n/);
+  let html = "";
+  let openList = null;
+
+  const closeList = () => {
+    if (!openList) return;
+    html += LIST_MARKERS[openList].tag === "ul" ? "</ul>" : "</ol>";
+    openList = null;
+  };
+
+  for (const raw of lines) {
+    const kind = lineListKind(raw);
+    if (kind) {
+      if (openList !== kind) {
+        closeList();
+        html += kind === "bullet" ? "<ul>" : kind === "roman" ? '<ol type="I" style="list-style-type:upper-roman;">' : "<ol>";
+        openList = kind;
+      }
+      html += `<li>${inline(escapeHtml(stripMarker(raw)))}</li>`;
+      continue;
+    }
+    closeList();
+
+    const line = escapeHtml(raw);
+    let m;
+    if ((m = /^###\s+(.*)$/.exec(line)))  { html += `<h3>${inline(m[1])}</h3>`; continue; }
+    if ((m = /^##\s+(.*)$/.exec(line)))   { html += `<h2>${inline(m[1])}</h2>`; continue; }
+    if ((m = /^#\s+(.*)$/.exec(line)))    { html += `<h1>${inline(m[1])}</h1>`; continue; }
+    if (/^(-{3,}|\*{3,})\s*$/.test(line)) { html += "<hr>"; continue; }
+    if ((m = /^&gt;\s?(.*)$/.exec(line))) { html += `<blockquote>${inline(m[1])}</blockquote>`; continue; }
+    if (!line.trim()) continue;
+    html += `<p>${inline(line)}</p>`;
+  }
+  closeList();
+  return sanitizeRichHtml(html);
+}
+
+/** Stored template content (editor HTML or legacy markdown) → editor HTML. */
+export function contentToEditorHtml(content) {
+  if (!content) return "";
+  return isRichHtml(content) ? sanitizeRichHtml(content) : markdownToEditorHtml(content);
+}
+
+/** Stored template content → display HTML with inline styles (galleries, previews). */
+export function textContentToHtml(content) {
+  if (!content) return "";
+  return isRichHtml(content) ? toEmailBody(content) : renderMarkdown(content);
 }

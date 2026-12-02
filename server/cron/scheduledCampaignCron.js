@@ -3,6 +3,7 @@ import cron from "node-cron";
 import sgMail from "@sendgrid/mail";
 import { prisma } from "../prisma/prismaClient.js";
 import { sendCampaignMessage } from "../services/campaignTransport.js";
+import { renderRichTextElement, richTextToPlain } from "../utils/richTextEmail.js";
 
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
@@ -112,6 +113,7 @@ const generateHtmlFromCanvas = (canvasData, subject, fromName, fromEmail,fromAdd
         `;
 
       case "paragraph":
+        if (el.richText) return renderRichTextElement(el);
         return `
           <div style="
             font-size:${el.fontSize || 16}px;
@@ -253,7 +255,7 @@ const generatePlainTextFromCanvas = (canvasData, subject, fromName, fromEmail) =
         case "heading":
         case "subheading":
         case "paragraph":
-          plainText += `${el.content || ""}\n\n`;
+          plainText += `${el.richText ? richTextToPlain(el.content) : (el.content || "")}\n\n`;
           break;
         case "image":
           plainText += `[Image: ${el.alt || "Image"}]\n\n`;

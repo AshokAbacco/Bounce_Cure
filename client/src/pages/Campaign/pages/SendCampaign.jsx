@@ -9,6 +9,7 @@ import {
 import ShuffleSubjectModal from "../Components/ShuffleSubjectModal";
 import { Shuffle } from "lucide-react";
 import { contentToHtml } from "../Components/Editor/richText";
+import { sanitizeRichHtml } from "../Components/Editor/richTextHtml";
 
 // ✅ FIX: Was VITE_VRI_URL (typo) — now correctly VITE_API_URL
 const API_URL = import.meta.env.VITE_VRI_URL; 
@@ -71,6 +72,10 @@ function renderPreviewElement(el) {
       return <div style={{ ...base, fontWeight:el.fontWeight||"600", fontSize:`${el.fontSize||20}px` }}
                   dangerouslySetInnerHTML={{ __html:contentToHtml(el.content)||"Subheading" }} />;
     case "paragraph":
+      // Campaign Text Editor content: full block HTML with inline styles
+      if (el.richText)
+        return <div style={{ ...base, whiteSpace:"normal" }}
+                    dangerouslySetInnerHTML={{ __html:sanitizeRichHtml(el.content) }} />;
       return <div style={base} dangerouslySetInnerHTML={{ __html:contentToHtml(el.content) }} />;
     case "blockquote":
       return <div style={{ ...base,paddingLeft:"12px", fontStyle:"italic" }}

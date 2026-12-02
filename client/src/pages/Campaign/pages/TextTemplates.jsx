@@ -2,7 +2,8 @@
 //
 // Text-campaign counterpart to Templets.jsx.
 // Templets.jsx builds canvas elements and navigates to /editor;
-// this one carries markdown content and navigates to /texteditor.
+// this one carries text-editor content (HTML, or markdown for the built-in
+// templates) and navigates to /texteditor.
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +11,7 @@ import { Plus, Eye, Pencil, Search, Trash2, FileText } from "lucide-react";
 import {
   listSavedTemplates, deleteSavedTemplate, TEMPLATE_TYPES,
 } from "./savedTemplateService";
-import { renderMarkdown } from "./campaignMarkdown";
+import { textContentToHtml } from "./campaignMarkdown";
 import {
   textTemplates, TEMPLATE_CATEGORIES, CATEGORY_ACCENT, TEXT_CATEGORY_COUNTS,
 } from "./textTemplateData";
@@ -160,9 +161,10 @@ export default function TextTemplates() {
                     fontFamily: tpl.format.fontFamily,
                     fontSize: 11,
                     textAlign: tpl.format.align,
+                    backgroundColor: tpl.format.backgroundColor && tpl.format.backgroundColor !== "transparent" ? tpl.format.backgroundColor : undefined,
                     lineHeight: 1.5,
                   }}
-                  dangerouslySetInnerHTML={{ __html: renderMarkdown(tpl.content) }}
+                  dangerouslySetInnerHTML={{ __html: textContentToHtml(tpl.content) }}
                 />
                 <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
                 <span
@@ -265,9 +267,10 @@ export default function TextTemplates() {
                     fontFamily: preview.format.fontFamily,
                     fontSize: preview.format.fontSize,
                     textAlign: preview.format.align,
+                    backgroundColor: preview.format.backgroundColor && preview.format.backgroundColor !== "transparent" ? preview.format.backgroundColor : undefined,
                     lineHeight: 1.6,
                   }}
-                  dangerouslySetInnerHTML={{ __html: renderMarkdown(preview.content) }}
+                  dangerouslySetInnerHTML={{ __html: textContentToHtml(preview.content) }}
                 />
               </div>
             </div>

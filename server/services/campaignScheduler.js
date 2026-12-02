@@ -3,6 +3,7 @@
 import sgMail from "@sendgrid/mail";
 import { prisma } from "../prisma/prismaClient.js";
 import { sendCampaignMessage } from "./campaignTransport.js";
+import { renderRichTextElement, richTextToPlain } from "../utils/richTextEmail.js";
 
 // ✅ Dedicated SendGrid client — the shared `sgMail` object gets its key
 // overwritten by other files (mailer.js, emailService.js, imapSync.js),
@@ -72,6 +73,7 @@ const generateHtmlFromCanvas = (canvasData, subject, fromName, fromEmail) => {
         htmlContent += `<h2 style="margin:0 0 16px 0;font-size:${element.fontSize || 22}px;color:${element.color || "#333"};font-weight:600;text-align:${element.textAlign || "left"};">${element.content || "Subheading"}</h2>`;
         break;
       case "paragraph":
+        if (element.richText) { htmlContent += renderRichTextElement(element); break; }
         const paragraphs = (element.content || "Paragraph text").split("\n").filter((p) => p.trim());
         paragraphs.forEach((p) => {
           htmlContent += `<p style="margin:0 0 16px 0;font-size:${element.fontSize || 16}px;color:${element.color || "#333"};line-height:1.6;text-align:${element.textAlign || "left"};">${p.trim()}</p>`;
@@ -117,7 +119,7 @@ const generatePlainTextFromCanvas = (canvasData, subject, fromName, fromEmail) =
         case "heading":
         case "subheading":
         case "paragraph":
-          plainText += `${el.content || ""}\n\n`;
+          plainText += `${el.richText ? richTextToPlain(el.content) : (el.content || "")}\n\n`;
           break;
         case "image":
           plainText += `[Image: ${el.alt || "Image"}]\n\n`;

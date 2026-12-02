@@ -1,5 +1,6 @@
 // server/routes/campaigns.js
 import express from "express";
+import { renderRichTextElement, richTextToPlain } from "../utils/richTextEmail.js";
 import sgMail from "@sendgrid/mail";
 import { prisma } from "../prisma/prismaClient.js";
 import { protect } from "../middleware/authMiddleware.js";
@@ -429,6 +430,8 @@ Sent by <strong>${fromName}</strong> | ${fromAddress} | <a href="mailto:${fromEm
         return `<h2 style="margin:2px 0;font-size:${el.fontSize || 20}px;color:${el.color || '#333'};font-weight:${el.fontWeight || '600'};font-family:${el.fontFamily || 'Arial,sans-serif'};text-align:${a};background:${el.backgroundColor || 'transparent'};${extraType(el)}">${nl2br(el.content) || 'Subheading'}</h2>`;
 
       case 'paragraph': {
+        // Campaign Text Editor output keeps its headings, lists and inline styles
+        if (el.richText) return renderRichTextElement(el, { textAlign: a });
         const tag = /<(ul|ol)\b/i.test(el.content || '') ? 'div' : 'p';
         return `<${tag} style="margin:3px 0;font-size:${el.fontSize || 15}px;color:${el.color || '#333'};font-family:${el.fontFamily || 'Arial,sans-serif'};font-weight:${el.fontWeight || 'normal'};font-style:${el.fontStyle || 'normal'};text-decoration:${el.textDecoration || 'none'};line-height:${el.lineHeight || 1.3};text-align:${a};word-break:break-word;background:${el.backgroundColor || 'transparent'};${extraType(el)}">${nl2br(el.content) || ''}</${tag}>`;
       }
@@ -1003,6 +1006,7 @@ const generatePlainTextFromCanvas = (canvasData, subject, fromName, fromEmail, r
         case "subheading":
         case "paragraph":
         case "blockquote": {
+          if (el.richText) { plainText += `${richTextToPlain(el.content)}\n\n`; break; }
           // Strip inline markup; surface links as "text (url)"
           const txt = String(el.content || "")
             .replace(/<a\b[^>]*href\s*=\s*["']?([^"'\s>]+)[^>]*>([\s\S]*?)<\/a>/gi, "$2 ($1)")
